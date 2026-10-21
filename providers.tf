@@ -9,15 +9,15 @@ terraform {
 
 
 provider "aws" {
-  region     = "us-east-1"
-  access_key = "test"
-  secret_key = "test"
+  region     = var.region
+  access_key = var.use_local_emulator ? "test" : null
+  secret_key = var.use_local_emulator ? "test" : null
 
   endpoints {
-    ec2 = "http://localhost:5003"
+    ec2 = var.use_local_emulator ? var.ec2_endpoint : null
   }
 
-  skip_requesting_account_id  = true
-  skip_credentials_validation = true
-  skip_metadata_api_check     = true
+  skip_requesting_account_id  = var.use_local_emulator
+  skip_credentials_validation = var.use_local_emulator
+  skip_metadata_api_check     = var.use_local_emulator
 }

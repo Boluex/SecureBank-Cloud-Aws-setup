@@ -2,3 +2,25 @@
 .terraform.lock.hcl
 terraform.tfstate
 terraform.tfstate.backup
+
+# Local credentials and generated files
+.env
+.env.*
+!.env.example
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+tfplan
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+node_modules/
+dist/
+.build/
+secrets.env
+secrets.yaml

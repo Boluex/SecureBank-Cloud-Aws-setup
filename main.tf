@@ -160,8 +160,8 @@ resource "aws_security_group" "securebank_web_security_group_backend" {
   vpc_id      = aws_vpc.securebank_vpc.id
 
   ingress {
-    from_port       = 80
-    to_port         = 80
+    from_port       = 8000
+    to_port         = 8000
     protocol        = "tcp"
     security_groups = ["${aws_security_group.securebank_web_security_group_frontend.id}"]
   }
